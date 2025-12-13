@@ -1,0 +1,15 @@
+services:
+  backend:
+    build: backend/.
+    ports:
+      - "9090:8080"
+    networks:
+      - java-network
+  frontend:
+    build: frontend/
+    ports:
+      - "3000:3000"
+    networks:
+      - java-network
+networks:
+  java-network:
