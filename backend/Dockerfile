@@ -4,7 +4,7 @@ COPY . .
 RUN mvn package
 RUN mv target/*.jar App.jar
 
-FROM eclipse-temurin:21-jdk-slim
+FROM eclipse-temurin:21-alpine
 WORKDIR /build
 COPY --from=backend /app/App.jar ./
 CMD ["java", "-jar", "App.jar"]
